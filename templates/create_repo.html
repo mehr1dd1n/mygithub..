@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangi repository yaratish - My GitHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .username {
+            color: #667eea;
+            font-weight: 600;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 20px;
+        }
+
+        /* Main content */
+        main {
+            margin-top: 90px;
+            padding: 40px 0;
+        }
+
+        /* Create repo card */
+        .create-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card-header .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-header h1 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .progress-step.active .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .progress-step.active .step-label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Form */
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Radio and checkbox */
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"],
+        .checkbox-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-option span, .checkbox-option span {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .option-description {
+            font-size: 12px;
+            color: #999;
+            margin-left: 30px;
+            margin-top: 5px;
+        }
+
+        /* Template cards */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .template-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .template-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.1);
+        }
+
+        .template-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+        }
+
+        .template-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .template-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .template-desc {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Advanced options */
+        .advanced-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .advanced-toggle:hover {
+            background: #f0f2f5;
+        }
+
+        .advanced-options {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .advanced-options.show {
+            display: block;
+        }
+
+        /* Buttons */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            flex: 1;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea10;
+            transform: translateY(-2px);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        /* Info box */
+        .info-box {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h4 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            color: #666;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Messages */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c53030;
+            border-left: 4px solid #f56565;
+        }
+
+        /* Character counter */
+        .char-counter {
+            text-align: right;
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Preview */
+        .preview-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .preview-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .preview-url {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-family: monospace;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="{% url 'kind:index' %}" class="logo">⚡ My GitHub</a>
+            <div class="nav-links">
+                <a href="{% url 'kind:index' %}">🏠 Bosh sahifa</a>
+                {% if user.is_authenticated %}
+                    <span class="username">👤 {{ user.username }}</span>
+                    <a href="{% url 'kind:logout' %}">Chiqish</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Create repository form -->
+        <div class="create-card">
+            <div class="card-header">
+                <div class="icon">📦</div>
+                <h1>Yangi repository yaratish</h1>
+                <p>Loyihangizni saqlash uchun yangi repository yarating</p>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="progress-bar">
+                <div class="progress-step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Asosiy ma'lumotlar</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Sozlamalar</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Yaratish</div>
+                </div>
+            </div>
+
+            <form action="{% url 'kind:create_repository' %}" method="POST">
+                {% csrf_token %}
+
+                <!-- Asosiy ma'lumotlar -->
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Repository nomi *</label>
+                        <input type="text"
+                               name="repo_name"
+                               id="repoName"
+                               required
+                               maxlength="100"
+                               pattern="[a-zA-Z0-9\-_]+"
+                               placeholder="masalan: my-awesome-project"
+                               onkeyup="updatePreview()">
+                        <div class="input-hint">
+                            Faqat harflar, raqamlar, defis (-) va pastki chiziq (_) ishlatish mumkin
+                        </div>
+                        <div class="char-counter">
+                            <span id="nameLength">0</span>/100
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tavsif (ixtiyoriy)</label>
+                        <textarea name="description"
+                                  id="description"
+                                  maxlength="500"
+                                  placeholder="Loyiha haqida qisqacha ma'lumot..."></textarea>
+                        <div class="char-counter">
+                            <span id="descLength">0</span>/500
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Repository turi -->
+                <div class="form-section">
+                    <h3 style="margin-bottom: 15px; color: #333;">Repository turi</h3>
+
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="repo_type" value="public" checked onchange="toggleVisibility()">
+                            <span>🌍 Ommaviy</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="repo_type" value="private" onchange="toggleVisibility()">
+                            <span>🔒 Maxfiy</span>
+                        </label>
+                    </div>
+
+                    <div class="option-description" id="publicDesc">
+                        Hamma ko'rishi mumkin, faqat siz o'zgartira olasiz
+                    </div>
+                    <div class="option-description" id="privateDesc" style="display: none;">
+                        Faqat siz va taklif qilgan foydalanuvchilar ko'ra oladi
+                    </div>
+                </div>
+
+                <!-- Boshlang'ich fayllar -->
+                <div class="form-section">
+                    <h3 style="margin-bottom: 15px; color: #333;">Boshlang'ich fayllar</h3>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="add_readme" id="addReadme">
+                            <span>📖 README.md qo'shish</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="add_gitignore" id="addGitignore">
+                            <span>📄 .gitignore qo'shish</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="add_license" id="addLicense">
+                            <span>⚖️ License qo'shish</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Template tanlash -->
+                <div class="form-section" id="gitignoreSection" style="display: none;">
+                    <label>.gitignore shabloni</label>
+                    <select name="gitignore_template" class="form-group">
+                        <option value="python">Python</option>
+                        <option value="node">Node.js</option>
+                        <option value="java">Java</option>
+                        <option value="cpp">C++</option>
+                        <option value="csharp">C#</option>
+                        <option value="php">PHP</option>
+                        <option value="ruby">Ruby</option>
+                        <option value="go">Go</option>
+                        <option value="rust">Rust</option>
+                        <option value="django">Django</option>
+                        <option value="flutter">Flutter</option>
+                        <option value="android">Android</option>
+                        <option value="ios">iOS</option>
+                    </select>
+                </div>
+
+                <div class="form-section" id="licenseSection" style="display: none;">
+                    <label>License turi</label>
+                    <select name="license_template" class="form-group">
+                        <option value="mit">MIT License</option>
+                        <option value="apache">Apache 2.0</option>
+                        <option value="gpl">GPL 3.0</option>
+                        <option value="bsd">BSD 3-Clause</option>
+                        <option value="mpl">Mozilla Public License 2.0</option>
+                        <option value="unlicense">The Unlicense</option>
+                    </select>
+                </div>
+
+                <!-- Preview -->
+                <div class="preview-box">
+                    <div class="preview-title">Repository URL:</div>
+                    <div class="preview-url" id="previewUrl">
+                        http://127.0.0.1:8000/{{ user.username }}/repository-name/
+                    </div>
+                </div>
+
+                <!-- Advanced options -->
+                <div class="advanced-toggle" onclick="toggleAdvanced()">
+                    <span>⚙️ Kengaytirilgan sozlamalar</span>
+                    <span id="toggleIcon">▼</span>
+                </div>
+
+                <div class="advanced-options" id="advancedOptions">
+                    <div class="form-group">
+                        <label>Asosiy branch</label>
+                        <select name="default_branch">
+                            <option value="main">main</option>
+                            <option value="master">master</option>
+                            <option value="develop">develop</option>
+                        </select>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="init_commit">
+                            <span>Boshlang'ich commit yaratish</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="enable_wiki">
+                            <span>Wiki yoqish</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="enable_issues">
+                            <span>Issues yoqish</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="enable_projects">
+                            <span>Projects yoqish</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Info box -->
+                <div class="info-box">
+                    <h4>📌 Eslatma</h4>
+                    <ul>
+                        <li>✅ Repository nomi unikal bo'lishi kerak</li>
+                        <li>✅ Repository yaratilgandan so'ng nomni o'zgartirib bo'lmaydi</li>
+                        <li>✅ Maxfiy repositorylarni faqat siz ko'ra olasiz</li>
+                        <li>✅ Keyinroq ham fayl qo'shishingiz mumkin</li>
+                    </ul>
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        ✨ Repository yaratish
+                    </button>
+                    <a href="{% url 'kind:index' %}" class="btn-secondary">
+                        Bekor qilish
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Repository nomi uzunligini ko'rsatish
+        const nameInput = document.getElementById('repoName');
+        const nameLength = document.getElementById('nameLength');
+
+        nameInput.addEventListener('input', function() {
+            nameLength.textContent = this.value.length;
+        });
+
+        // Tavsif uzunligini ko'rsatish
+        const descInput = document.getElementById('description');
+        const descLength = document.getElementById('descLength');
+
+        descInput.addEventListener('input', function() {
+            descLength.textContent = this.value.length;
+        });
+
+        // Repository turiga qarab description o'zgartirish
+        function toggleVisibility() {
+            const publicDesc = document.getElementById('publicDesc');
+            const privateDesc = document.getElementById('privateDesc');
+            const publicRadio = document.querySelector('input[value="public"]');
+
+            if (publicRadio.checked) {
+                publicDesc.style.display = 'block';
+                privateDesc.style.display = 'none';
+            } else {
+                publicDesc.style.display = 'none';
+                privateDesc.style.display = 'block';
+            }
+        }
+
+        // Gitignore va License sectionlarini ko'rsatish
+        document.getElementById('addGitignore').addEventListener('change', function() {
+            const section = document.getElementById('gitignoreSection');
+            section.style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('addLicense').addEventListener('change', function() {
+            const section = document.getElementById('licenseSection');
+            section.style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Advanced options toggle
+        function toggleAdvanced() {
+            const options = document.getElementById('advancedOptions');
+            const icon = document.getElementById('toggleIcon');
+
+            if (options.classList.contains('show')) {
+                options.classList.remove('show');
+                icon.textContent = '▼';
+            } else {
+                options.classList.add('show');
+                icon.textContent = '▲';
+            }
+        }
+
+        // Preview URL ni yangilash
+        function updatePreview() {
+            const repoName = document.getElementById('repoName').value || 'repository-name';
+            const preview = document.getElementById('previewUrl');
+            preview.textContent = `http://127.0.0.1:8000/{{ user.username }}/${repoName}/`;
+        }
+
+        // Template card selection
+        document.querySelectorAll('.template-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.template-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const repoName = document.getElementById('repoName').value;
+            const pattern = /^[a-zA-Z0-9\-_]+$/;
+
+            if (!pattern.test(repoName)) {
+                e.preventDefault();
+                alert('Repository nomida faqat harflar, raqamlar, defis (-) va pastki chiziq (_) bo\'lishi mumkin!');
+            }
+        });
+
+        // Initialize
+        updatePreview();
+    </script>
+</body>
+</html>

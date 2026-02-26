@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My GitHub - Bosh sahifa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .username {
+            color: #667eea;
+            font-weight: 600;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 20px;
+        }
+
+        /* Main content */
+        main {
+            margin-top: 90px;
+            padding: 40px 0;
+        }
+
+        /* Messages */
+        .messages {
+            margin-bottom: 30px;
+        }
+
+        .alert {
+            padding: 16px 24px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #1a4731;
+            border-left: 5px solid #10b981;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            color: #742a2a;
+            border-left: 5px solid #ef4444;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #f6d5f7 0%, #fbe9d7 100%);
+            color: #1e3a8a;
+            border-left: 5px solid #3b82f6;
+        }
+
+        /* Create repository card */
+        .create-repo-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+
+        .create-repo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-header h2 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-icon {
+            font-size: 32px;
+        }
+
+        .form-row {
+            margin-bottom: 20px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-row input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-row input[type="text"]:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-row label {
+            color: #555;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Repositories grid */
+        .repositories-section {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .repo-count {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .repo-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 16px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .repo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .repo-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .repo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: transparent;
+        }
+
+        .repo-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .repo-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .repo-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .repo-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .repo-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .repo-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-private {
+            background: #ffeb3b;
+            color: #856404;
+        }
+
+        .badge-public {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Welcome section */
+        .welcome-card {
+            background: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-card h2 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .welcome-card p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea10;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">⚡ My GitHub</a>
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <span class="username">👤 {{ user.username }}</span>
+                    <a href="/logout/">Chiqish</a>
+                {% else %}
+                    <a href="/login/">Kirish</a>
+                    <a href="/register/">Ro'yxatdan o'tish</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <!-- Create repository card -->
+            <div class="create-repo-card">
+                <div class="card-header">
+                    <span class="header-icon">📦</span>
+                    <h2>Yangi repository yaratish</h2>
+                </div>
+
+                <form action="/create-repo/" method="POST">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <label>Repository nomi *</label>
+                        <input type="text" name="repo_name" required
+                               placeholder="masalan: my-awesome-project">
+                    </div>
+
+                    <div class="form-row">
+                        <label>Tavsif (ixtiyoriy)</label>
+                        <input type="text" name="description"
+                               placeholder="Loyiha haqida qisqacha ma'lumot">
+                    </div>
+
+                    <div class="checkbox-row">
+                        <input type="checkbox" name="is_private" id="is_private">
+                        <label for="is_private">🔒 Maxfiy repository (faqat siz ko'ra olasiz)</label>
+                    </div>
+
+                    <button type="submit" class="btn-create">
+                        ✨ Repository yaratish
+                    </button>
+                </form>
+            </div>
+
+            <!-- Repositories list -->
+            <div class="repositories-section">
+                <div class="section-header">
+                    <h2>📚 Mening repositorylarim</h2>
+                    <span class="repo-count">{{ repositories|length }} ta repo</span>
+                </div>
+
+                {% if repositories %}
+                    <div class="repo-grid">
+                        {% for repo in repositories %}
+                            <a href="/{{ user.username }}/{{ repo.name }}/" class="repo-card">
+                                <div class="repo-icon">
+                                    {% if repo.is_private %}🔒{% else %}🌍{% endif %}
+                                </div>
+                                <h3 class="repo-name">{{ repo.name }}</h3>
+                                {% if repo.description %}
+                                    <p class="repo-description">{{ repo.description }}</p>
+                                {% endif %}
+                                <div class="repo-meta">
+                                    <span>📅 {{ repo.created_at|date:"d.m.Y" }}</span>
+                                    <span>🕐 {{ repo.updated_at|date:"d.m.Y" }}</span>
+                                </div>
+                                <span class="repo-badge {% if repo.is_private %}badge-private{% else %}badge-public{% endif %}">
+                                    {{ repo.is_private|yesno:"Maxfiy,Ommaviy" }}
+                                </span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <h3>Hali repositorylar yo'q</h3>
+                        <p>Yuqoridagi forma orqali birinchi repositoryingizni yarating!</p>
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <!-- Welcome section for non-authenticated users -->
+            <div class="welcome-card">
+                <div class="welcome-icon">🚀</div>
+                <h2>My GitHub ga xush kelibsiz!</h2>
+                <p>O'z loyihalaringizni saqlang, boshqaring va dunyo bilan ulashing.
+                   Git repositorylaringiz uchun eng qulay platforma.</p>
+                <div class="btn-group">
+                    <a href="/register/" class="btn-primary">Boshlash</a>
+                    <a href="/login/" class="btn-secondary">Kirish</a>
+                </div>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

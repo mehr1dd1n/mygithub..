@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ repo.name }} - {{ repo.owner.username }} - My GitHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .username {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Main content */
+        main {
+            margin-top: 90px;
+            padding: 40px 0;
+        }
+
+        /* Repository header */
+        .repo-header {
+            background: white;
+            border-radius: 16px 16px 0 0;
+            padding: 30px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .repo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .repo-title h1 {
+            font-size: 32px;
+            color: #333;
+        }
+
+        .repo-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-private {
+            background: #ffeb3b;
+            color: #856404;
+        }
+
+        .badge-public {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .repo-description {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Clone URL */
+        .clone-url {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .clone-url input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            color: #333;
+            font-family: monospace;
+        }
+
+        .clone-url button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .clone-url button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            background: white;
+            padding: 0 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab i {
+            margin-right: 8px;
+        }
+
+        /* Main content area */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        /* Files section */
+        .files-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .files-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .files-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .branch-selector {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            background: white;
+            cursor: pointer;
+        }
+
+        .btn-upload {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-upload:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-upload i {
+            font-size: 16px;
+        }
+
+        /* Upload area */
+        .upload-area {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #10b981;
+            display: none;
+        }
+
+        .upload-area.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .upload-area h4 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Upload tabs */
+        .upload-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .upload-tab {
+            padding: 8px 16px;
+            background: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .upload-tab.active {
+            background: linear-gradient(135deg, #10b98120, #34d39920);
+            color: #10b981;
+        }
+
+        .upload-tab i {
+            margin-right: 5px;
+        }
+
+        /* File input methods */
+        .upload-method {
+            display: none;
+        }
+
+        .upload-method.active {
+            display: block;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-input-wrapper input[type="file"][webkitdirectory] {
+            /* Papka yuklash uchun */
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-input-label:hover {
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .file-input-label i {
+            font-size: 24px;
+        }
+
+        .file-input-label small {
+            font-size: 12px;
+            color: #999;
+            margin-left: 10px;
+        }
+
+        /* Folder structure */
+        .folder-structure {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .folder-tree {
+            list-style: none;
+        }
+
+        .folder-tree li {
+            margin: 5px 0;
+        }
+
+        .folder-tree .folder {
+            color: #f59e0b;
+            font-weight: 500;
+        }
+
+        .folder-tree .file {
+            color: #666;
+            margin-left: 20px;
+        }
+
+        .folder-tree i {
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .selected-files {
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .selected-file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .selected-file-item .file-icon {
+            font-size: 16px;
+        }
+
+        .selected-file-item .file-path {
+            flex: 1;
+            font-size: 13px;
+            color: #333;
+            font-family: monospace;
+        }
+
+        .selected-file-item .file-size {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .selected-file-item .remove-file {
+            color: #f56565;
+            cursor: pointer;
+            padding: 0 5px;
+            font-size: 16px;
+        }
+
+        .file-stats {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e0e0e020;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            gap: 20px;
+        }
+
+        .upload-progress {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .upload-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-upload-submit, .btn-upload-cancel {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-upload-submit {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .btn-upload-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-upload-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-upload-cancel {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .btn-upload-cancel:hover {
+            background: #d0d0d0;
+        }
+
+        .file-list {
+            list-style: none;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+
+        .file-item:hover {
+            background: #f8f9fa;
+        }
+
+        .file-icon {
+            width: 30px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .file-name {
+            flex: 1;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .file-name:hover {
+            color: #667eea;
+        }
+
+        .file-meta {
+            color: #999;
+            font-size: 12px;
+            margin-left: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .about-section {
+            margin-bottom: 30px;
+        }
+
+        .about-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            color: #666;
+        }
+
+        .about-item i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .commit-list {
+            list-style: none;
+        }
+
+        .commit-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .commit-item:last-child {
+            border-bottom: none;
+        }
+
+        .commit-message {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .commit-meta {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            gap: 10px;
+        }
+
+        .commit-hash {
+            color: #667eea;
+            font-family: monospace;
+        }
+
+        /* README section */
+        .readme-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .readme-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .readme-content {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .readme-content h1 {
+            font-size: 28px;
+            margin: 30px 0 20px;
+        }
+
+        .readme-content h2 {
+            font-size: 24px;
+            margin: 25px 0 15px;
+        }
+
+        .readme-content code {
+            background: #f6f8fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .readme-content pre {
+            background: #f6f8fa;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        /* Delete button */
+        .delete-btn {
+            background: linear-gradient(135deg, #f56565, #ed64a6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Copy notification */
+        .copy-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 9999;
+        }
+
+        .copy-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">⚡ My GitHub</a>
+            <div class="nav-links">
+                <a href="/">🏠 Bosh sahifa</a>
+                {% if user.is_authenticated %}
+                    <span class="username">{{ user.username }}</span>
+                    <a href="/logout/">Chiqish</a>
+                {% else %}
+                    <a href="/login/">Kirish</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Repository header -->
+        <div class="repo-header">
+            <div class="breadcrumb">
+                <a href="/">🏠</a>
+                <span>›</span>
+                <a href="/{{ repo.owner.username }}/">{{ repo.owner.username }}</a>
+                <span>›</span>
+                <span>{{ repo.name }}</span>
+            </div>
+
+            <div class="repo-title">
+                <h1>{{ repo.name }}</h1>
+                <span class="repo-badge {% if repo.is_private %}badge-private{% else %}badge-public{% endif %}">
+                    {{ repo.is_private|yesno:"🔒 Maxfiy,🌍 Ommaviy" }}
+                </span>
+            </div>
+
+            {% if repo.description %}
+                <p class="repo-description">{{ repo.description }}</p>
+            {% endif %}
+
+            <!-- Clone URL -->
+            <div class="clone-url">
+                <input type="text" id="cloneUrl" value="{{ clone_url }}" readonly>
+                <button onclick="copyCloneUrl()">📋 Nusxalash</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <a href="#" class="tab active">
+                <i>📁</i> Kodlar
+            </a>
+            <a href="#" class="tab">
+                <i>🔄</i> Commitlar
+            </a>
+            <a href="#" class="tab">
+                <i>🌿</i> Branchlar
+            </a>
+        </div>
+
+        <!-- Main content -->
+        <div class="content-wrapper">
+            <!-- Files section -->
+            <div class="files-card">
+                <div class="files-header">
+                    <h3>📂 Fayllar</h3>
+                    <div class="files-actions">
+                        {% if is_owner %}
+                            <button class="btn-upload" onclick="toggleUploadArea()">
+                                <i>📤</i> Yuklash
+                            </button>
+                        {% endif %}
+                        {% if branches %}
+                            <select class="branch-selector" onchange="changeBranch(this.value)">
+                                {% for branch in branches %}
+                                    <option value="{{ branch }}" {% if branch == current_branch %}selected{% endif %}>
+                                        🌿 {{ branch }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Upload Area -->
+                {% if is_owner %}
+                <div class="upload-area" id="uploadArea">
+                    <h4><i>📤</i> Fayl va papkalarni yuklash</h4>
+
+                    <!-- Upload tabs -->
+                    <div class="upload-tabs">
+                        <button class="upload-tab active" onclick="switchUploadMethod('files')">
+                            <i>📄</i> Fayllar
+                        </button>
+                        <button class="upload-tab" onclick="switchUploadMethod('folder')">
+                            <i>📁</i> Butun papka
+                        </button>
+                    </div>
+
+                    <!-- Upload by files -->
+                    <div class="upload-method active" id="method-files">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="fileInput" multiple onchange="handleFiles(this.files)">
+                            <div class="file-input-label">
+                                <i>📄</i>
+                                <span>Fayllarni tanlang</span>
+                                <small>bir nechta fayl tanlash mumkin</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload by folder -->
+                    <div class="upload-method" id="method-folder">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="folderInput" webkitdirectory directory multiple onchange="handleFolder(this.files)">
+                            <div class="file-input-label">
+                                <i>📁</i>
+                                <span>Papkani tanlang</span>
+                                <small>butun papka va ichidagi barcha fayllar yuklanadi</small>
+                            </div>
+                        </div>
+
+                        <!-- Folder structure preview -->
+                        <div class="folder-structure" id="folderStructure" style="display: none;">
+                            <h5 style="margin-bottom: 10px;">📂 Papka strukturasi:</h5>
+                            <div id="folderTree"></div>
+                        </div>
+                    </div>
+
+                    <!-- Selected items list -->
+                    <div class="selected-files" id="selectedFiles"></div>
+
+                    <!-- File stats -->
+                    <div class="file-stats" id="fileStats" style="display: none;">
+                        <span id="totalFiles">0</span> ta fayl |
+                        <span id="totalFolders">0</span> ta papka |
+                        Umumiy hajm: <span id="totalSize">0 B</span>
+                    </div>
+
+                    <!-- Options -->
+                    <div style="margin: 15px 0;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" name="create_folder" id="createFolder" onchange="toggleFolderInput()">
+                            <span>Yangi papka ichiga yuklash</span>
+                        </label>
+                        <div id="folderInput" style="display: none; margin-top: 10px;">
+                            <input type="text" name="folder_name" placeholder="Papka nomi"
+                                   style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 6px;">
+                        </div>
+                    </div>
+
+                    <!-- Commit message -->
+                    <div style="margin: 15px 0;">
+                        <input type="text" name="commit_message" id="commitMessage"
+                               placeholder="Commit xabari (ixtiyoriy)"
+                               style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 6px;"
+                               value="Fayllar va papkalar yuklandi">
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="upload-progress" id="uploadProgress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="upload-actions">
+                        <button type="button" class="btn-upload-submit" id="submitUpload" onclick="uploadItems()" disabled>
+                            Yuklash
+                        </button>
+                        <button type="button" class="btn-upload-cancel" onclick="toggleUploadArea()">
+                            Bekor qilish
+                        </button>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Files list -->
+                {% if files %}
+                    <ul class="file-list">
+                        {% for file in files %}
+                            <li class="file-item">
+                                <span class="file-icon">
+                                    {% if file.is_dir %}📁{% else %}📄{% endif %}
+                                </span>
+                                {% if file.is_dir %}
+                                    <a href="#" class="file-name">{{ file.name }}/</a>
+                                {% else %}
+                                    <a href="/{{ repo.owner.username }}/{{ repo.name }}/file/{{ file.path }}" class="file-name">
+                                        {{ file.name }}
+                                    </a>
+                                {% endif %}
+                                <span class="file-meta">
+                                    {% if not file.is_dir %}
+                                        {{ file.size|filesizeformat }}
+                                    {% endif %}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p style="text-align: center; color: #999; padding: 40px;">
+                        📭 Repository bo'sh.
+                        {% if is_owner %}
+                            <button onclick="toggleUploadArea()" style="background: none; border: none; color: #10b981; text-decoration: underline; cursor: pointer;">
+                                Fayl yoki papka yuklang
+                            </button>
+                        {% else %}
+                            Git clone qilib fayllar yuklang!
+                        {% endif %}
+                    </p>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📊 Repository haqida</h3>
+
+                <div class="about-section">
+                    <div class="about-item">
+                        <i>👤</i>
+                        <span>Owner: <strong>{{ repo.owner.username }}</strong></span>
+                    </div>
+                    <div class="about-item">
+                        <i>📅</i>
+                        <span>Yaratilgan: {{ repo.created_at|date:"d.m.Y H:i" }}</span>
+                    </div>
+                    <div class="about-item">
+                        <i>🔄</i>
+                        <span>Oxirgi yangilanish: {{ repo.updated_at|date:"d.m.Y H:i" }}</span>
+                    </div>
+                </div>
+
+                <h3 class="sidebar-title">🔄 Oxirgi commitlar</h3>
+
+                {% if commits %}
+                    <ul class="commit-list">
+                        {% for commit in commits %}
+                            <li class="commit-item">
+                                <div class="commit-message">{{ commit.message }}</div>
+                                <div class="commit-meta">
+                                    <span class="commit-hash">{{ commit.hash }}</span>
+                                    <span>{{ commit.author }}</span>
+                                    <span>{{ commit.date|date:"d.m.Y H:i" }}</span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p style="color: #999;">Hali commitlar yo'q</p>
+                {% endif %}
+
+                {% if is_owner %}
+                    <form action="/{{ repo.owner.username }}/{{ repo.name }}/delete/" method="POST"
+                          onsubmit="return confirm('Repositoryni o\'chirishni xohlaysizmi? Bu amalni qaytarib bo\'lmaydi!')">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">
+                            🗑️ Repositoryni o'chirish
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- README section -->
+        {% if readme_content %}
+            <div class="readme-card">
+                <div class="readme-title">
+                    <i>📖</i> README.md
+                </div>
+                <div class="readme-content">
+                    {{ readme_content|linebreaks }}
+                </div>
+            </div>
+        {% endif %}
+    </main>
+
+    <!-- Copy notification -->
+    <div id="copyNotification" class="copy-notification">
+        📋 Clone URL nusxalandi!
+    </div>
+
+    <script>
+        let selectedItems = [];
+        let currentMethod = 'files';
+
+        function copyCloneUrl() {
+            var copyText = document.getElementById("cloneUrl");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+
+            var notification = document.getElementById("copyNotification");
+            notification.classList.add("show");
+
+            setTimeout(function() {
+                notification.classList.remove("show");
+            }, 2000);
+        }
+
+        function changeBranch(branchName) {
+            window.location.href = window.location.pathname + '?branch=' + branchName;
+        }
+
+        function toggleUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            if (uploadArea) {
+                uploadArea.classList.toggle('show');
+                if (!uploadArea.classList.contains('show')) {
+                    resetUpload();
+                }
+            }
+        }
+
+        function switchUploadMethod(method) {
+            currentMethod = method;
+
+            // Update tabs
+            document.querySelectorAll('.upload-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update methods
+            document.querySelectorAll('.upload-method').forEach(m => {
+                m.classList.remove('active');
+            });
+            document.getElementById(`method-${method}`).classList.add('active');
+
+            // Reset selected items
+            resetUpload();
+        }
+
+        function handleFiles(files) {
+            selectedItems = Array.from(files).map(file => ({
+                file: file,
+                path: file.name,
+                isFolder: false
+            }));
+            updateSelectedItemsList();
+        }
+
+        function handleFolder(files) {
+            const fileArray = Array.from(files);
+
+            // Get folder structure
+            const folderStructure = {};
+            fileArray.forEach(file => {
+                const pathParts = file.webkitRelativePath.split('/');
+                const folderName = pathParts[0];
+
+                if (!folderStructure[folderName]) {
+                    folderStructure[folderName] = {
+                        files: [],
+                        folders: new Set()
+                    };
+                }
+
+                if (pathParts.length > 1) {
+                    folderStructure[folderName].folders.add(pathParts[1]);
+                }
+
+                folderStructure[folderName].files.push({
+                    name: pathParts[pathParts.length - 1],
+                    path: file.webkitRelativePath,
+                    size: file.size
+                });
+            });
+
+            // Display folder structure
+            displayFolderStructure(folderStructure);
+
+            selectedItems = fileArray.map(file => ({
+                file: file,
+                path: file.webkitRelativePath,
+                isFolder: false
+            }));
+
+            updateSelectedItemsList();
+        }
+
+        function displayFolderStructure(structure) {
+            const folderStructure = document.getElementById('folderStructure');
+            const folderTree = document.getElementById('folderTree');
+
+            folderStructure.style.display = 'block';
+            folderTree.innerHTML = '';
+
+            Object.keys(structure).forEach(folderName => {
+                const folderLi = document.createElement('li');
+                folderLi.innerHTML = `<i>📁</i> <span class="folder">${folderName}/</span>`;
+                folderLi.style.marginBottom = '10px';
+
+                const fileUl = document.createElement('ul');
+                fileUl.style.marginLeft = '20px';
+
+                structure[folderName].files.forEach(file => {
+                    if (file.name) {  // Skip folder entries
+                        const fileLi = document.createElement('li');
+                        fileLi.innerHTML = `<i>📄</i> <span class="file">${file.name}</span>`;
+                        fileUl.appendChild(fileLi);
+                    }
+                });
+
+                folderLi.appendChild(fileUl);
+                folderTree.appendChild(folderLi);
+            });
+        }
+
+        function updateSelectedItemsList() {
+            const container = document.getElementById('selectedFiles');
+            const fileStats = document.getElementById('fileStats');
+            const submitBtn = document.getElementById('submitUpload');
+
+            container.innerHTML = '';
+
+            if (selectedItems.length === 0) {
+                fileStats.style.display = 'none';
+                submitBtn.disabled = true;
+                return;
+            }
+
+            // Calculate stats
+            let totalSize = 0;
+            const folders = new Set();
+
+            selectedItems.forEach(item => {
+                totalSize += item.file.size;
+                if (item.path.includes('/')) {
+                    folders.add(item.path.split('/')[0]);
+                }
+            });
+
+            // Update stats
+            document.getElementById('totalFiles').textContent = selectedItems.length;
+            document.getElementById('totalFolders').textContent = folders.size;
+            document.getElementById('totalSize').textContent = formatBytes(totalSize);
+            fileStats.style.display = 'flex';
+
+            // Show first 10 items
+            const displayItems = selectedItems.slice(0, 10);
+            displayItems.forEach((item, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'selected-file-item';
+
+                const icon = item.file.type.startsWith('image/') ? '🖼️' :
+                            item.path.includes('/') ? '📁' : '📄';
+
+                fileItem.innerHTML = `
+                    <span class="file-icon">${icon}</span>
+                    <span class="file-path">${item.path}</span>
+                    <span class="file-size">${formatBytes(item.file.size)}</span>
+                    <span class="remove-file" onclick="removeItem(${index})">✕</span>
+                `;
+
+                container.appendChild(fileItem);
+            });
+
+            if (selectedItems.length > 10) {
+                const more = document.createElement('div');
+                more.style.padding = '8px';
+                more.style.textAlign = 'center';
+                more.style.color = '#999';
+                more.textContent = `va yana ${selectedItems.length - 10} ta fayl...`;
+                container.appendChild(more);
+            }
+
+            submitBtn.disabled = false;
+        }
+
+        function removeItem(index) {
+            selectedItems.splice(index, 1);
+            updateSelectedItemsList();
+        }
+
+        function resetUpload() {
+            selectedItems = [];
+            document.getElementById('selectedFiles').innerHTML = '';
+            document.getElementById('fileStats').style.display = 'none';
+            document.getElementById('submitUpload').disabled = true;
+            document.getElementById('folderStructure').style.display = 'none';
+            document.getElementById('folderTree').innerHTML = '';
+
+            // Reset file inputs
+            document.getElementById('fileInput').value = '';
+            if (document.getElementById('folderInput')) {
+                document.getElementById('folderInput').value = '';
+            }
+        }
+
+        async function uploadItems() {
+            if (selectedItems.length === 0) return;
+
+            const formData = new FormData();
+
+            // Add files with their relative paths
+            selectedItems.forEach(item => {
+                // For folder uploads, preserve the path
+                if (item.path.includes('/')) {
+                    formData.append('files', item.file, item.path);
+                } else {
+                    formData.append('files', item.file);
+                }
+            });
+
+            // Add other data
+            formData.append('commit_message', document.getElementById('commitMessage').value);
+            formData.append('create_folder', document.getElementById('createFolder').checked);
+            formData.append('folder_name', document.querySelector('input[name="folder_name"]')?.value || '');
+            formData.append('is_folder_upload', currentMethod === 'folder');
+
+            // Show progress
+            const progressBar = document.getElementById('uploadProgress');
+            const progressFill = document.getElementById('progressFill');
+            progressBar.style.display = 'block';
+
+            // Disable submit button
+            const submitBtn = document.getElementById('submitUpload');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Yuklanmoqda...';
+
+            // Simulate progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                if (progress <= 90) {
+                    progressFill.style.width = progress + '%';
+                }
+            }, 300);
+
+            try {
+                const response = await fetch('/{{ repo.owner.username }}/{{ repo.name }}/upload/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                });
+
+                const data = await response.json();
+
+                clearInterval(interval);
+
+                if (response.ok) {
+                    progressFill.style.width = '100%';
+
+                    // Show success message
+                    const notification = document.getElementById('copyNotification');
+                    notification.textContent = '✅ ' + (data.message || 'Muvaffaqiyatli yuklandi!');
+                    notification.classList.add('show');
+
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                        window.location.reload();
+                    }, 2000);
+                } else {
+                    alert('Xatolik: ' + (data.error || 'Noma\'lum xatolik'));
+                    progressBar.style.display = 'none';
+                }
+            } catch (error) {
+                clearInterval(interval);
+                alert('Xatolik yuz berdi: ' + error.message);
+                progressBar.style.display = 'none';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Yuklash';
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function toggleFolderInput() {
+            const folderInput = document.getElementById('folderInput');
+            const createFolder = document.getElementById('createFolder');
+            folderInput.style.display = createFolder.checked ? 'block' : 'none';
+        }
+
+        // Drag and drop support
+        const uploadArea = document.getElementById('uploadArea');
+        if (uploadArea) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight() {
+                uploadArea.querySelectorAll('.file-input-label').forEach(label => {
+                    label.style.borderColor = '#10b981';
+                    label.style.color = '#10b981';
+                });
+            }
+
+            function unhighlight() {
+                uploadArea.querySelectorAll('.file-input-label').forEach(label => {
+                    label.style.borderColor = '#e0e0e0';
+                    label.style.color = '#666';
+                });
+            }
+
+            uploadArea.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+
+                // Check if folder is dropped
+                if (dt.items) {
+                    for (let i = 0; i < dt.items.length; i++) {
+                        const item = dt.items[i];
+                        if (item.webkitGetAsEntry) {
+                            const entry = item.webkitGetAsEntry();
+                            if (entry.isDirectory) {
+                                // Switch to folder mode
+                                document.querySelector('[onclick="switchUploadMethod(\'folder\')"]').click();
+
+                                // Use folder input
+                                setTimeout(() => {
+                                    const folderInput = document.getElementById('folderInput');
+                                    folderInput.files = dt.files;
+                                    handleFolder(dt.files);
+                                }, 100);
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                // If no folder, handle as files
+                handleFiles(dt.files);
+            }
+        }
+    </script>
+</body>
+</html>
