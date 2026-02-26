@@ -1,0 +1,1 @@
+bu aslida pyythonda qilingan
